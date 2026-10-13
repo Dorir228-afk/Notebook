@@ -30,12 +30,15 @@
         {
             menuStrip1 = new MenuStrip();
             файлToolStripMenuItem = new ToolStripMenuItem();
-            создатьToolStripMenuItem1 = new ToolStripMenuItem();
             открытьToolStripMenuItem = new ToolStripMenuItem();
+            создатьToolStripMenuItem1 = new ToolStripMenuItem();
+            toolStripMenuItem1 = new ToolStripSeparator();
             сохранитьToolStripMenuItem = new ToolStripMenuItem();
             сохранитьКакToolStripMenuItem = new ToolStripMenuItem();
+            toolStripMenuItem3 = new ToolStripSeparator();
             параметрыСтраницыToolStripMenuItem = new ToolStripMenuItem();
             печатьToolStripMenuItem = new ToolStripMenuItem();
+            toolStripMenuItem2 = new ToolStripSeparator();
             выходToolStripMenuItem = new ToolStripMenuItem();
             правкаToolStripMenuItem = new ToolStripMenuItem();
             создатьToolStripMenuItem = new ToolStripMenuItem();
@@ -61,6 +64,11 @@
             просмотретьToolStripMenuItem = new ToolStripMenuItem();
             оПрограммеToolStripMenuItem = new ToolStripMenuItem();
             saveFileDialog1 = new SaveFileDialog();
+            openFileDialog1 = new OpenFileDialog();
+            printDialog1 = new PrintDialog();
+            saveFileDialog2 = new SaveFileDialog();
+            colorDialog1 = new ColorDialog();
+            richTextBox2 = new RichTextBox();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -75,16 +83,10 @@
             // 
             // файлToolStripMenuItem
             // 
-            файлToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { создатьToolStripMenuItem1, открытьToolStripMenuItem, сохранитьToolStripMenuItem, сохранитьКакToolStripMenuItem, параметрыСтраницыToolStripMenuItem, печатьToolStripMenuItem, выходToolStripMenuItem });
+            файлToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { открытьToolStripMenuItem, создатьToolStripMenuItem1, toolStripMenuItem1, сохранитьToolStripMenuItem, сохранитьКакToolStripMenuItem, toolStripMenuItem3, параметрыСтраницыToolStripMenuItem, печатьToolStripMenuItem, toolStripMenuItem2, выходToolStripMenuItem });
             файлToolStripMenuItem.Name = "файлToolStripMenuItem";
             файлToolStripMenuItem.Size = new Size(48, 20);
             файлToolStripMenuItem.Text = "Файл";
-            // 
-            // создатьToolStripMenuItem1
-            // 
-            создатьToolStripMenuItem1.Name = "создатьToolStripMenuItem1";
-            создатьToolStripMenuItem1.Size = new Size(204, 22);
-            создатьToolStripMenuItem1.Text = "Создать";
             // 
             // открытьToolStripMenuItem
             // 
@@ -92,6 +94,17 @@
             открытьToolStripMenuItem.Size = new Size(204, 22);
             открытьToolStripMenuItem.Text = "Открыть...";
             открытьToolStripMenuItem.Click += открытьToolStripMenuItem_Click;
+            // 
+            // создатьToolStripMenuItem1
+            // 
+            создатьToolStripMenuItem1.Name = "создатьToolStripMenuItem1";
+            создатьToolStripMenuItem1.Size = new Size(204, 22);
+            создатьToolStripMenuItem1.Text = "Создать";
+            // 
+            // toolStripMenuItem1
+            // 
+            toolStripMenuItem1.Name = "toolStripMenuItem1";
+            toolStripMenuItem1.Size = new Size(201, 6);
             // 
             // сохранитьToolStripMenuItem
             // 
@@ -105,6 +118,12 @@
             сохранитьКакToolStripMenuItem.Name = "сохранитьКакToolStripMenuItem";
             сохранитьКакToolStripMenuItem.Size = new Size(204, 22);
             сохранитьКакToolStripMenuItem.Text = "Сохранить как...";
+            сохранитьКакToolStripMenuItem.Click += сохранитьКакToolStripMenuItem_Click;
+            // 
+            // toolStripMenuItem3
+            // 
+            toolStripMenuItem3.Name = "toolStripMenuItem3";
+            toolStripMenuItem3.Size = new Size(201, 6);
             // 
             // параметрыСтраницыToolStripMenuItem
             // 
@@ -117,6 +136,12 @@
             печатьToolStripMenuItem.Name = "печатьToolStripMenuItem";
             печатьToolStripMenuItem.Size = new Size(204, 22);
             печатьToolStripMenuItem.Text = "Печать...";
+            печатьToolStripMenuItem.Click += печатьToolStripMenuItem_Click;
+            // 
+            // toolStripMenuItem2
+            // 
+            toolStripMenuItem2.Name = "toolStripMenuItem2";
+            toolStripMenuItem2.Size = new Size(201, 6);
             // 
             // выходToolStripMenuItem
             // 
@@ -275,11 +300,33 @@
             оПрограммеToolStripMenuItem.Size = new Size(198, 22);
             оПрограммеToolStripMenuItem.Text = "О программе";
             // 
+            // openFileDialog1
+            // 
+            openFileDialog1.FileName = "openFileDialog1";
+            openFileDialog1.Filter = "Текстовый документ|*.txt|Любой файл|*.*";
+            // 
+            // printDialog1
+            // 
+            printDialog1.UseEXDialog = true;
+            // 
+            // saveFileDialog2
+            // 
+            saveFileDialog2.Filter = "Текстовый документ|*.txt|Любой файл|*.*";
+            // 
+            // richTextBox2
+            // 
+            richTextBox2.Location = new Point(0, 27);
+            richTextBox2.Name = "richTextBox2";
+            richTextBox2.Size = new Size(800, 424);
+            richTextBox2.TabIndex = 2;
+            richTextBox2.Text = "";
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(richTextBox2);
             Controls.Add(menuStrip1);
             MainMenuStrip = menuStrip1;
             Name = "Form1";
@@ -325,5 +372,13 @@
         private ToolStripMenuItem выделитьВсеToolStripMenuItem;
         private ToolStripMenuItem времяИДатаToolStripMenuItem;
         private SaveFileDialog saveFileDialog1;
+        private ToolStripSeparator toolStripMenuItem1;
+        private ToolStripSeparator toolStripMenuItem3;
+        private ToolStripSeparator toolStripMenuItem2;
+        private OpenFileDialog openFileDialog1;
+        private PrintDialog printDialog1;
+        private SaveFileDialog saveFileDialog2;
+        private ColorDialog colorDialog1;
+        private RichTextBox richTextBox2;
     }
 }
