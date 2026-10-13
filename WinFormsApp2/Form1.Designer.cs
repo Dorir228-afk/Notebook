@@ -300,6 +300,10 @@
             оПрограммеToolStripMenuItem.Size = new Size(198, 22);
             оПрограммеToolStripMenuItem.Text = "О программе";
             // 
+            // saveFileDialog1
+            // 
+            saveFileDialog1.Filter = "Текстовый документ|*.txt|Любой файл|*.*";
+            // 
             // openFileDialog1
             // 
             openFileDialog1.FileName = "openFileDialog1";
