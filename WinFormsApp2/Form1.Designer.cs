@@ -57,6 +57,7 @@
             форматToolStripMenuItem = new ToolStripMenuItem();
             переносПоСловамToolStripMenuItem = new ToolStripMenuItem();
             шрифтToolStripMenuItem = new ToolStripMenuItem();
+            цветШрифтаToolStripMenuItem = new ToolStripMenuItem();
             видToolStripMenuItem = new ToolStripMenuItem();
             видМасштабаToolStripMenuItem = new ToolStripMenuItem();
             строкаПоСостояниюToolStripMenuItem = new ToolStripMenuItem();
@@ -69,6 +70,8 @@
             saveFileDialog2 = new SaveFileDialog();
             colorDialog1 = new ColorDialog();
             richTextBox2 = new RichTextBox();
+            fontDialog1 = new FontDialog();
+            printDocument1 = new System.Drawing.Printing.PrintDocument();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -118,7 +121,6 @@
             сохранитьКакToolStripMenuItem.Name = "сохранитьКакToolStripMenuItem";
             сохранитьКакToolStripMenuItem.Size = new Size(204, 22);
             сохранитьКакToolStripMenuItem.Text = "Сохранить как...";
-            сохранитьКакToolStripMenuItem.Click += сохранитьКакToolStripMenuItem_Click;
             // 
             // toolStripMenuItem3
             // 
@@ -167,7 +169,6 @@
             вырезатьCTRLToolStripMenuItem.Name = "вырезатьCTRLToolStripMenuItem";
             вырезатьCTRLToolStripMenuItem.Size = new Size(246, 22);
             вырезатьCTRLToolStripMenuItem.Text = "Отменить  ";
-            вырезатьCTRLToolStripMenuItem.Click += вырезатьCTRLToolStripMenuItem_Click;
             // 
             // вырезатьToolStripMenuItem
             // 
@@ -240,7 +241,7 @@
             // 
             // форматToolStripMenuItem
             // 
-            форматToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { переносПоСловамToolStripMenuItem, шрифтToolStripMenuItem });
+            форматToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { переносПоСловамToolStripMenuItem, шрифтToolStripMenuItem, цветШрифтаToolStripMenuItem });
             форматToolStripMenuItem.Name = "форматToolStripMenuItem";
             форматToolStripMenuItem.Size = new Size(62, 20);
             форматToolStripMenuItem.Text = "Формат";
@@ -256,6 +257,14 @@
             шрифтToolStripMenuItem.Name = "шрифтToolStripMenuItem";
             шрифтToolStripMenuItem.Size = new Size(183, 22);
             шрифтToolStripMenuItem.Text = "Шрифт...";
+            шрифтToolStripMenuItem.Click += шрифтToolStripMenuItem_Click;
+            // 
+            // цветШрифтаToolStripMenuItem
+            // 
+            цветШрифтаToolStripMenuItem.Name = "цветШрифтаToolStripMenuItem";
+            цветШрифтаToolStripMenuItem.Size = new Size(183, 22);
+            цветШрифтаToolStripMenuItem.Text = "Цвет шрифта";
+            цветШрифтаToolStripMenuItem.Click += цветШрифтаToolStripMenuItem_Click;
             // 
             // видToolStripMenuItem
             // 
@@ -265,7 +274,6 @@
             видToolStripMenuItem.Name = "видToolStripMenuItem";
             видToolStripMenuItem.Size = new Size(39, 20);
             видToolStripMenuItem.Text = "Вид";
-            видToolStripMenuItem.Click += видToolStripMenuItem_Click;
             // 
             // видМасштабаToolStripMenuItem
             // 
@@ -302,12 +310,12 @@
             // 
             // saveFileDialog1
             // 
-            saveFileDialog1.Filter = "Текстовый документ|*.txt|Любой файл|*.*";
+            saveFileDialog1.Filter = "\"Файлы RTF|*.rtf|Все файлы|*.*\"";
             // 
             // openFileDialog1
             // 
             openFileDialog1.FileName = "openFileDialog1";
-            openFileDialog1.Filter = "Текстовый документ|*.txt|Любой файл|*.*";
+            openFileDialog1.Filter = "\"Файлы RTF|*.rtf|Все файлы|*.*\"";
             // 
             // printDialog1
             // 
@@ -315,7 +323,11 @@
             // 
             // saveFileDialog2
             // 
-            saveFileDialog2.Filter = "Текстовый документ|*.txt|Любой файл|*.*";
+            saveFileDialog2.Filter = "\"Файлы RTF|*.rtf|Все файлы|*.*\"";
+            // 
+            // colorDialog1
+            // 
+            colorDialog1.Color = Color.Red;
             // 
             // richTextBox2
             // 
@@ -334,7 +346,7 @@
             Controls.Add(menuStrip1);
             MainMenuStrip = menuStrip1;
             Name = "Form1";
-            Text = "а";
+            Text = "Notebook";
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
             ResumeLayout(false);
@@ -384,5 +396,8 @@
         private SaveFileDialog saveFileDialog2;
         private ColorDialog colorDialog1;
         private RichTextBox richTextBox2;
+        private FontDialog fontDialog1;
+        private ToolStripMenuItem цветШрифтаToolStripMenuItem;
+        private System.Drawing.Printing.PrintDocument printDocument1;
     }
 }
