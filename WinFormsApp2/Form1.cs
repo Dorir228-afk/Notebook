@@ -17,15 +17,9 @@ namespace WinFormsApp2
         }
         private void открытьToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            OpenFileDialog openFileDialog1 = new OpenFileDialog();
-            if (openFileDialog1.ShowDialog() == DialogResult.OK)
-            {
-                using (StreamReader reader = new StreamReader(openFileDialog1.FileName))
-                {
-                    string Rtf = reader.ReadToEnd();
-                    richTextBox2.Rtf = Rtf;
-                }
-            }
+            openFileDialog1.ShowDialog();
+            Name = openFileDialog1.FileName;
+            richTextBox2.Text = File.ReadAllText(Name);
         }
         private void печатьToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -49,14 +43,9 @@ namespace WinFormsApp2
 
         private void сохранитьToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            SaveFileDialog savefileDialog1 = new SaveFileDialog();
-            if (saveFileDialog1.ShowDialog() == DialogResult.OK)
-            {
-                using (StreamWriter writer = new StreamWriter(saveFileDialog1.FileName))
-                {
-                    writer.Write(richTextBox2.Rtf);
-                }
-            }
+            saveFileDialog1.ShowDialog();
+            Name = saveFileDialog1.FileName;
+            File.WriteAllText(Name, richTextBox2.Text);
         }
 
         private void шрифтToolStripMenuItem_Click(object sender, EventArgs e)
